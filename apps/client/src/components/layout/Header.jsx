@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
-import { serviceCategories } from "@/content/categories";
+import { TREATMENT_TABS, resolveTreatmentHash } from "@/content/treatmentTabs";
+import { openTreatmentHash } from "@/lib/treatmentHash";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "./Logo";
 import styles from "./layout.module.css";
@@ -26,6 +27,19 @@ export function Header() {
 
   function closeMobile() {
     setMobileOpen(false);
+  }
+
+  function onTreatmentLink(event) {
+    setTreatmentsOpen(false);
+    closeMobile();
+    if (pathname !== "/") return;
+    const href = event.currentTarget.getAttribute("href") || "";
+    const hashIndex = href.indexOf("#");
+    if (hashIndex === -1) return;
+    const id = href.slice(hashIndex + 1);
+    if (!resolveTreatmentHash(id)) return;
+    event.preventDefault();
+    openTreatmentHash(id);
   }
 
   useEffect(() => {
@@ -85,18 +99,18 @@ export function Header() {
               </button>
 
               <div id="treatments-menu" className={styles.treatmentsPanel} hidden={!treatmentsOpen}>
-                <a href={hrefFor("#treatments")} className={styles.treatmentsMenuAll} onClick={() => setTreatmentsOpen(false)}>
+                <a href={hrefFor("#treatments")} className={styles.treatmentsMenuAll} onClick={onTreatmentLink}>
                   All treatments
                 </a>
                 <ul className={styles.treatmentsMenuList}>
-                  {serviceCategories.map((category) => (
-                    <li key={category.slug}>
+                  {TREATMENT_TABS.map((tab) => (
+                    <li key={tab.id}>
                       <a
-                        href={hrefFor(`#${category.slug}`)}
+                        href={hrefFor(`#${tab.id}`)}
                         className={styles.treatmentsMenuLink}
-                        onClick={() => setTreatmentsOpen(false)}
+                        onClick={onTreatmentLink}
                       >
-                        {category.title}
+                        {tab.label}
                       </a>
                     </li>
                   ))}
@@ -157,17 +171,17 @@ export function Header() {
         </div>
 
         <p className={styles.mobileNavSectionTitle}>Treatments</p>
-        <a href={hrefFor("#treatments")} className={styles.mobilePrimaryLink} onClick={closeMobile}>
+        <a href={hrefFor("#treatments")} className={styles.mobilePrimaryLink} onClick={onTreatmentLink}>
           All treatments
         </a>
-        {serviceCategories.map((category) => (
+        {TREATMENT_TABS.map((tab) => (
           <a
-            key={category.slug}
-            href={hrefFor(`#${category.slug}`)}
+            key={tab.id}
+            href={hrefFor(`#${tab.id}`)}
             className={styles.mobileNavLink}
-            onClick={closeMobile}
+            onClick={onTreatmentLink}
           >
-            {category.title}
+            {tab.label}
           </a>
         ))}
 
