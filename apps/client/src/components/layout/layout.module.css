@@ -274,6 +274,50 @@
   color: var(--gold-dark);
 }
 
+.treatmentsPanel {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  width: min(18rem, calc(100vw - 2rem));
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem;
+  box-shadow: 0 16px 40px rgba(26, 22, 18, 0.1);
+  z-index: 110;
+}
+
+.treatmentsMenuAll,
+.treatmentsMenuLink {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
+  color: var(--text-mid);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.treatmentsMenuAll {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.treatmentsMenuList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.treatmentsMenuAll:hover,
+.treatmentsMenuLink:hover,
+.treatmentsMenuAll:focus-visible,
+.treatmentsMenuLink:focus-visible {
+  color: var(--gold-dark);
+  background: var(--gold-light);
+  outline: none;
+}
+
 .headerActions {
   display: flex;
   align-items: center;
@@ -296,7 +340,7 @@
 
 .headerQuestionsBtn,
 .headerBookBtn {
-  display: none;
+  display: none !important;
   padding: 0.7rem 1.25rem !important;
   font-size: 0.8125rem !important;
   white-space: nowrap;
@@ -327,11 +371,13 @@
   padding: 1.5rem;
   overflow-y: auto;
   transform: translateX(100%);
+  visibility: hidden;
   transition: transform 0.3s ease;
 }
 
 .mobileNavOpen {
   transform: translateX(0);
+  visibility: visible;
 }
 
 .mobileNavHeader {
@@ -478,6 +524,15 @@
   color: rgba(255, 255, 255, 0.5);
 }
 
+.footerCredit {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+}
+
+.footerCredit:hover {
+  color: var(--surface);
+}
+
 @media (min-width: 900px) {
   .nav {
     display: flex;
@@ -489,7 +544,7 @@
 
   .headerQuestionsBtn,
   .headerBookBtn {
-    display: inline-flex;
+    display: inline-flex !important;
   }
 
   .menuBtn {

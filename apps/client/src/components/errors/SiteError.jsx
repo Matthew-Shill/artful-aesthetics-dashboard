@@ -5,11 +5,11 @@ import { BrushStrokeMotif } from "@/components/icons/BrandMotif";
 import styles from "./site-error.module.css";
 
 const DEFAULT_DESTINATIONS = [
-  { label: "Injectables", href: "/services/injectables" },
-  { label: "Skin", href: "/services/skin" },
-  { label: "Consultation", href: "/consultation" },
-  { label: "Contact", href: "/contact" },
-  { label: "Blog", href: "/blog" },
+  { label: "Treatments", href: "/#treatments" },
+  { label: "About", href: "/#about" },
+  { label: "Visit", href: "/#visit" },
+  { label: "Contact", href: "/#contact" },
+  { label: "Privacy Policy", href: "/privacy" },
 ];
 
 export function SiteError({

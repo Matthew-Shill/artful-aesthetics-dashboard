@@ -1,7 +1,15 @@
-import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { Logo } from "./Logo";
 import styles from "./layout.module.css";
+
+const explore = [
+  { label: "Treatments", href: "/#treatments" },
+  { label: "About", href: "/#about" },
+  { label: "Visit", href: "/#visit" },
+  { label: "Contact", href: "/#contact" },
+  { label: "Book", href: "/#book" },
+  { label: "Privacy Policy", href: "/privacy" },
+];
 
 export function Footer() {
   return (
@@ -9,7 +17,7 @@ export function Footer() {
       <div className="container">
         <div className={styles.footerGrid}>
           <div>
-            <Logo inverted className={styles.footerLogo} />
+            <Logo inverted href="/#top" className={styles.footerLogo} />
             <p className={styles.footerText}>
               Crafted aesthetic care in Englewood, CO. Directed by {siteConfig.director}.
             </p>
@@ -19,6 +27,9 @@ export function Footer() {
             <p className={styles.footerHeading}>Contact</p>
             <a href={siteConfig.phoneHref} className={styles.footerLink}>
               {siteConfig.phone}
+            </a>
+            <a href={siteConfig.smsHref} className={styles.footerLink}>
+              Text {siteConfig.phone}
             </a>
             <a href={`mailto:${siteConfig.email}`} className={styles.footerLink}>
               {siteConfig.email}
@@ -38,38 +49,20 @@ export function Footer() {
           </div>
 
           <div>
-            <p className={styles.footerHeading}>Service Areas</p>
-            <Link href="/englewood" className={styles.footerLink}>
-              Englewood, CO
-            </Link>
-            <Link href="/denver" className={styles.footerLink}>
-              Denver Area
-            </Link>
-          </div>
-
-          <div>
             <p className={styles.footerHeading}>Explore</p>
-            <Link href={siteConfig.bookingUrl} className={styles.footerLink}>
-              Book Appointment
-            </Link>
-            <Link href="/consultation" className={styles.footerLink}>
-              Consultation
-            </Link>
-            <Link href="/contact" className={styles.footerLink}>
-              Contact
-            </Link>
-            <Link href="/blog" className={styles.footerLink}>
-              Blog
-            </Link>
-            <Link href="/privacy" className={styles.footerLink}>
-              Privacy Policy
-            </Link>
+            {explore.map((link) => (
+              <a key={link.href} href={link.href} className={styles.footerLink}>
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
 
         <div className={styles.footerBottom}>
           <span>© {new Date().getFullYear()} Artful Aesthetic Medicine. All Rights Reserved.</span>
-          <span>Powered by Amila Health Analytics</span>
+          <a href="https://agnesigroup.com" target="_blank" rel="noopener noreferrer" className={styles.footerCredit}>
+            Website by Agnesi Group
+          </a>
         </div>
       </div>
     </footer>

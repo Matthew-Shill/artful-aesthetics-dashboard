@@ -3,10 +3,9 @@
  */
 export const images = {
   hero: {
-    src: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1400&q=80",
+    src: "/images/hero-poster.jpg",
     alt: "Serene med spa treatment room with soft natural light",
-    video:
-      "https://uod.gce.mybluehost.me/website_d1af7ed0/wp-content/uploads/2025/05/Artful-back-v2-1.mp4",
+    video: "/video/artful-hero.mp4",
   },
   erica: {
     src: "/images/erica-eskeli.png",

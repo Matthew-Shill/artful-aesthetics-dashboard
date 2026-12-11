@@ -19,12 +19,14 @@ export const siteConfig = {
     icon: "/images/artful-logo-favicon.png",
   },
   description:
-    "Personalized aesthetic care in Englewood, CO — crafted with intention by Erica Eskeli. Botox, fillers, skin treatments, IV therapy, and more.",
+    "Botox, dermal filler, skin, and wellness treatments in Englewood, CO, serving the Denver area. Natural results at Artful Aesthetic Medicine.",
   url: "https://www.artfulaestheticmedicine.com",
   /** Default Open Graph / social share image (landscape). */
   ogImage: "/images/categories/injectables.png",
-  /** First-party booking page — keep CTAs on-site so analytics stay in-session. */
-  bookingUrl: "/book",
+  /**
+   * Link-out booking. Not an embed, so the Essential integration slot stays open.
+   */
+  bookingUrl: "https://booking.mangomint.com/974319",
   mangomintCompanyId: 974319,
   mangomintBookingOrigin: "https://booking.mangomint.com",
   /** Post-booking redirect, configured on the Mangomint account. Not linked from the public site. */
@@ -92,72 +94,10 @@ export const siteConfig = {
     googleBusiness: "https://maps.google.com/?q=811+Englewood+Pkwy+Englewood+CO+80110",
   },
   nav: [
-    { label: "Home", href: "/" },
-    {
-      label: "Injectables",
-      href: "/services/injectables",
-      children: [
-        { label: "Non-Surgical Nose Job", href: "/services/injectables/non-surgical-nose-job" },
-        { label: "Botox", href: "/services/injectables/neurotoxin-treatment" },
-        { label: "Dissolver", href: "/services/injectables/dissolver" },
-        { label: "Dermal Filler", href: "/services/injectables/dermal-filler" },
-        { label: "Sculptra", href: "/services/injectables/sculptra" },
-        { label: "PLLA PDO Threads", href: "/services/injectables/plla-pdo-threads" },
-        { label: "Lip Filler", href: "/services/injectables/lip-filler" },
-      ],
-    },
-    {
-      label: "Skin",
-      href: "/services/skin",
-      children: [
-        { label: "Plasma Pen Treatment", href: "/services/skin/plasma-pen-treatment" },
-        { label: "Microneedling", href: "/services/skin/microneedling" },
-        { label: "IPL Treatment", href: "/services/skin/ipl-treatment" },
-        { label: "Glow Treatment", href: "/services/skin/glow-treatment" },
-        { label: "CO2 Ablative Treatment", href: "/services/skin/co2-ablative-treatment" },
-      ],
-    },
-    {
-      label: "Weight Loss",
-      href: "/services/weight-loss",
-      children: [
-        { label: "Weight Loss Injections", href: "/services/weight-loss/weight-loss-injections" },
-      ],
-    },
-    {
-      label: "Laser Hair Removal",
-      href: "/services/laser-hair-removal",
-      children: [
-        { label: "Laser Removal Treatments", href: "/services/laser-hair-removal/laser-removal-treatments" },
-      ],
-    },
-    {
-      label: "Wellness",
-      href: "/services/wellness",
-      children: [
-        { label: "NAD+ Booster", href: "/services/wellness/nad-booster" },
-        { label: "Glutathione Treatment", href: "/services/wellness/glutathione-treatment" },
-        { label: "Biotin", href: "/services/wellness/biotin" },
-        { label: "B12 Shots", href: "/services/wellness/b12-shots" },
-        { label: "Beauty Bag IV", href: "/services/wellness/beauty-bag-iv" },
-        { label: "Artful IV Therapy", href: "/services/wellness/artful-iv-therapy" },
-      ],
-    },
-    {
-      label: "Cellulite Treatment",
-      href: "/services/cellulite-treatment",
-      children: [
-        { label: "Aveli", href: "/services/cellulite-treatment/aveli" },
-      ],
-    },
-    {
-      label: "Microblading by Erica",
-      href: "/services/microblading",
-      children: [
-        { label: "Microblading", href: "/services/microblading/microblading" },
-      ],
-    },
-    { label: "Consultation", href: "/consultation" },
+    { label: "Treatments", href: "/#treatments" },
+    { label: "About", href: "/#about" },
+    { label: "Visit", href: "/#visit" },
+    { label: "Contact", href: "/#contact" },
   ],
 };
 
@@ -174,16 +114,9 @@ export function getMangomintBookingUrl({ serviceId, showOnlyScId } = {}) {
   return url.toString();
 }
 
-/** First-party booking path, with service / category deep links when IDs are known. */
-export function getServiceBookingUrl(service) {
-  const base = siteConfig.bookingUrl;
-  if (service?.mangomintServiceId != null) {
-    return `${base}?serviceId=${service.mangomintServiceId}`;
-  }
-  if (service?.mangomintShowOnlyScId != null) {
-    return `${base}?showOnlyScId=${service.mangomintShowOnlyScId}`;
-  }
-  return base;
+/** Public booking link. Essential keeps this as a link-out, not a per-service embed. */
+export function getServiceBookingUrl() {
+  return siteConfig.bookingUrl;
 }
 
 export const testimonials = [

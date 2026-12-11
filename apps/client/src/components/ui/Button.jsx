@@ -22,14 +22,14 @@ export function Button({
 
   if (href) {
     const isProtocolLink = /^(sms|tel|mailto):/i.test(href);
-    const isAnchor = href.startsWith("#");
-    if (external || isProtocolLink || isAnchor) {
+    const isAnchor = href.startsWith("#") || href.startsWith("/#");
+    const isHttp = /^https?:\/\//i.test(href);
+    const openNewTab = (external || isHttp) && !isProtocolLink && !isAnchor;
+    if (external || isProtocolLink || isAnchor || isHttp) {
       return (
         <a
           href={href}
-          {...(external && !isProtocolLink && !isAnchor
-            ? { target: "_blank", rel: "noopener noreferrer" }
-            : {})}
+          {...(openNewTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className={className}
           onClick={onClick}
         >

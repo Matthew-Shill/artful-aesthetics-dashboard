@@ -55,6 +55,14 @@ export function Logo({ className = "", onClick, inverted = false, href = "/" }) 
     );
   }
 
+  if (href.includes("#")) {
+    return (
+      <a href={href} className={classes} onClick={onClick} aria-label={siteConfig.logo.alt}>
+        {mark}
+      </a>
+    );
+  }
+
   return (
     <Link href={href} className={classes} onClick={onClick} aria-label={siteConfig.logo.alt}>
       {mark}

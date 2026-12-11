@@ -32,7 +32,7 @@ function HeroCta({ cta, variant = "primary" }) {
   if (!cta) return null;
   const isExternal = cta.href?.startsWith("http");
   const isProtocol = /^(sms|tel|mailto):/i.test(cta.href || "");
-  const isAnchor = cta.href?.startsWith("#");
+  const isAnchor = cta.href?.startsWith("#") || cta.href?.startsWith("/#");
   const className = variant === "outline" ? styles.heroBtnOutlineLight : styles.btnPrimary;
 
   if (isExternal) {
@@ -59,6 +59,7 @@ function HeroCta({ cta, variant = "primary" }) {
 }
 
 export function Hero({
+  id,
   eyebrow,
   title,
   titleLines,
@@ -70,17 +71,35 @@ export function Hero({
   compact = false,
   showScrollIndicator = false,
 }) {
-  const heroVideo = video ?? image?.video;
+  const heroVideo = compact ? null : (video ?? image?.video);
   const showSideImage = !compact && image && !heroVideo;
 
   return (
     <section
+      id={id}
       className={`${styles.hero} ${compact ? styles.heroCompact : ""} ${heroVideo ? styles.heroVideo : ""}`}
     >
       <div className={styles.heroBg} />
       {heroVideo && (
         <div className={styles.heroVideoBg}>
-          <video autoPlay muted loop playsInline preload="metadata" poster={image?.src} aria-hidden="true">
+          {image?.src && (
+            <MediaImage
+              src={image.src}
+              alt={image.alt}
+              fill
+              priority
+              sizes="100vw"
+            />
+          )}
+          <video
+            muted
+            playsInline
+            autoPlay
+            loop
+            preload="metadata"
+            poster={image?.src}
+            aria-hidden="true"
+          >
             <source src={heroVideo} type="video/mp4" />
           </video>
         </div>
@@ -275,9 +294,9 @@ export function StorefrontCTA({ quote, author, bookingUrl, phone, phoneHref, hou
         </blockquote>
         <div className={styles.storefrontCtaAction}>
           <h2 className={styles.storefrontCtaTitle}>Ready to visit?</h2>
-          <Link href={bookingUrl} className={styles.btnPrimary}>
+          <a href={bookingUrl} className={styles.btnPrimary} {...(String(bookingUrl).startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
             Book Appointment
-          </Link>
+          </a>
           <div className={styles.storefrontCtaMeta}>
             <a href={phoneHref}>{phone}</a>
             {hours?.map((h) => (
@@ -297,9 +316,9 @@ export function BookingCTA({ title, text, bookingUrl, compact = false }) {
     <div className={`${styles.bookingCta} ${compact ? styles.bookingCtaCompact : ""}`}>
       <h2 className={styles.bookingCtaTitle}>{title}</h2>
       {text && <p className={styles.bookingCtaText}>{text}</p>}
-      <Link href={bookingUrl} className={styles.btnPrimary}>
+      <a href={bookingUrl} className={styles.btnPrimary} {...(String(bookingUrl).startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         Book Appointment
-      </Link>
+      </a>
     </div>
   );
 }

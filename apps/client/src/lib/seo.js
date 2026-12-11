@@ -26,7 +26,8 @@ export function buildPageMetadata({
   absoluteTitle = false,
   noIndex = false,
 }) {
-  const canonical = `${siteConfig.url}${path === "/" ? "" : path}`;
+  const pageUrl = path === "/" ? `${siteConfig.url}/` : `${siteConfig.url}${path}`;
+  const canonical = path === "/" ? null : pageUrl;
   const flatTitle = flattenTitle(title);
   const useAbsolute = absoluteTitle || (typeof title === "object" && Boolean(title?.absolute));
   const ogTitle = useAbsolute
@@ -39,13 +40,11 @@ export function buildPageMetadata({
 
   const metadata = {
     description: ogDescription,
-    alternates: {
-      canonical,
-    },
+    ...(canonical ? { alternates: { canonical } } : {}),
     openGraph: {
       title: ogTitle,
       description: ogDescription,
-      url: canonical,
+      url: pageUrl,
       siteName: siteConfig.name,
       locale: "en_US",
       type,

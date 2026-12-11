@@ -150,6 +150,10 @@
   gap: 0.875rem;
 }
 
+.heroActions a {
+  white-space: nowrap;
+}
+
 .heroBtnOutlineLight {
   display: inline-flex;
   align-items: center;
@@ -210,11 +214,18 @@
   overflow: hidden;
 }
 
+.heroVideoBg img,
 .heroVideoBg video {
+  filter: brightness(1.25) contrast(1.05);
+}
+
+.heroVideoBg video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(1.25) contrast(1.05);
 }
 
 .heroVideoBg::after {

@@ -2,13 +2,10 @@ import { siteConfig } from "@/config/site";
 
 export default function robots() {
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-        disallow: ["/admin", "/admin/", "/login", "/account", "/thank-you"],
-      },
-    ],
+    rules: {
+      userAgent: "*",
+      allow: "/",
+    },
     sitemap: `${siteConfig.url}/sitemap.xml`,
     host: siteConfig.url,
   };

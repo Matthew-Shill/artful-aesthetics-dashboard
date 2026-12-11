@@ -1,16 +1,16 @@
 import "./globals.css";
-import { AuthProvider } from "@/context/AuthContext";
 import { AttributionTracker } from "@/components/analytics/AttributionTracker";
 import { BookingComplete } from "@/components/analytics/BookingComplete";
 import { ContactLinkTracker } from "@/components/analytics/ContactLinkTracker";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
-import { MangomintScript } from "@/components/booking/MangomintScript";
 import { siteConfig } from "@/config/site";
+
+const defaultTitle = "Artful | Botox, Filler & Med Spa in Englewood, CO";
 
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Artful Aesthetic Medicine | Englewood, CO",
+    default: defaultTitle,
     template: "%s | Artful Aesthetic Medicine",
   },
   description: siteConfig.description,
@@ -20,11 +20,8 @@ export const metadata = {
   publisher: siteConfig.name,
   applicationName: siteConfig.name,
   category: "health",
-  alternates: {
-    canonical: siteConfig.url,
-  },
   openGraph: {
-    title: "Artful Aesthetic Medicine | Englewood, CO",
+    title: defaultTitle,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -41,7 +38,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Artful Aesthetic Medicine | Englewood, CO",
+    title: defaultTitle,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
   },
@@ -66,11 +63,10 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <GoogleAnalytics />
-        <MangomintScript />
         <AttributionTracker />
         <BookingComplete />
         <ContactLinkTracker />
-        <AuthProvider>{children}</AuthProvider>
+        {children}
       </body>
     </html>
   );

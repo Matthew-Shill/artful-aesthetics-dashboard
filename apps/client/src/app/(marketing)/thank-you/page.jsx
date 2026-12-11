@@ -87,7 +87,7 @@ export default function ThankYouPage() {
             <Button href="/" variant="primary">
               Back to Home
             </Button>
-            <Button href="/contact" variant="outline">
+            <Button href="/#contact" variant="outline">
               Contact Us
             </Button>
           </div>
