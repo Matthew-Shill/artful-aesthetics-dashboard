@@ -82,22 +82,12 @@ export function Hero({
       <div className={styles.heroBg} />
       {heroVideo && (
         <div className={styles.heroVideoBg}>
-          {image?.src && (
-            <MediaImage
-              src={image.src}
-              alt={image.alt}
-              fill
-              priority
-              sizes="100vw"
-            />
-          )}
           <video
             muted
             playsInline
             autoPlay
             loop
-            preload="metadata"
-            poster={image?.src}
+            preload="auto"
             aria-hidden="true"
           >
             <source src={heroVideo} type="video/mp4" />

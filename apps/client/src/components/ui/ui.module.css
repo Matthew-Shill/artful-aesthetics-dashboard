@@ -214,7 +214,6 @@
   overflow: hidden;
 }
 
-.heroVideoBg img,
 .heroVideoBg video {
   filter: brightness(1.25) contrast(1.05);
 }
